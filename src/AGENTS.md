@@ -1,27 +1,4 @@
 # agent-workflow — Repo rules
-The `worktree-manager` subagent creates or verifies the worktree before
-Research begins. When creating a new worktree, after `git worktree add` and
-before handing it off:
-- Copy `.agent-workflow/`, `.claude/`, `templates/`, and root `AGENTS.md` from
-  the repository base into the worktree, preserving relative paths. Together
-  with the `.env*` files below, these are the complete copy allowlist; do not
-  copy unrelated working-tree changes or arbitrary files.
-- Copy every present `.env.*` file (and `.env`, if present) from the repository
-  base, preserving names and permissions. Never print their contents; verify
-  each copied file remains ignored in the worktree. Missing optional files are
-  normal; report a blocker if a required test environment file is absent.
-- In each `launch.json` used for application debugging, replace the default app
-  debug port `3000` with `3000 +` the story ID's numeric suffix: `s16` → `3016`,
-  `s17` → `3017`, and so on. Change only the app's debug port and any
-  corresponding application URL; leave unrelated ports and launch settings
-  unchanged.
-- Install dependencies inside the worktree.
-
-Before every later story phase, resolve and state the absolute worktree path and
-verify the exact branch. Missing worktree, wrong branch, detached HEAD or a
-second branch name is a hard stop. Never improvise with `git switch`,
-`git checkout`, `git stash` or an `-isolated` suffix.
-
 
 ## Absolute rule
 No direct coding. Every feature goes through the agent-workflow pipeline, in order:
@@ -106,11 +83,28 @@ Plan, Execute, Review and Ship, regardless of its complexity score. Never
 create or check out a feature branch in the repository base directory.
 
 The `worktree-manager` subagent creates or verifies the worktree before
-Research begins. It imports untracked `.env*` files and installs dependencies
-inside the worktree. Before every later story phase, resolve and state the
-absolute worktree path and verify the exact branch. Missing worktree, wrong
-branch, detached HEAD or a second branch name is a hard stop. Never improvise
-with `git switch`, `git checkout`, `git stash` or an `-isolated` suffix.
+Research begins. When creating a new worktree, after `git worktree add` and
+before handing it off:
+
+- Copy `.agent-workflow/`, `.claude/`, `templates/`, and root `AGENTS.md` from
+  the repository base into the worktree, preserving relative paths. Together
+  with the `.env*` files below, these are the complete copy allowlist; do not
+  copy unrelated working-tree changes or arbitrary files.
+- Copy every present `.env.*` file (and `.env`, if present) from the repository
+  base, preserving names and permissions. Never print their contents; verify
+  each copied file remains ignored in the worktree. Missing optional files are
+  normal; report a blocker if a required test environment file is absent.
+- In each `launch.json` used for application debugging, replace the default app
+  debug port `3000` with `3000 +` the story ID's numeric suffix: `s16` → `3016`,
+  `s17` → `3017`, and so on. Change only the app's debug port and any
+  corresponding application URL; leave unrelated ports and launch settings
+  unchanged.
+- Install dependencies inside the worktree.
+
+Before every later story phase, resolve and state the absolute worktree path and
+verify the exact branch. Missing worktree, wrong branch, detached HEAD or a
+second branch name is a hard stop. Never improvise with `git switch`,
+`git checkout`, `git stash` or an `-isolated` suffix.
 
 One agent, one working directory. While an agent owns a directory, no second
 agent and no main context may edit, checkout or stash in it.
